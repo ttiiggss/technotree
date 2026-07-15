@@ -18,6 +18,7 @@ const ExpansionEdition = lazy(() =>
   import('./components/expansions/ExpansionEdition').then((module) => ({ default: module.ExpansionEdition })),
 )
 const DetroitEdition = lazy(() => import('./components/DetroitEdition'))
+const CityArchive = lazy(() => import('./components/cities/CityArchive').then((module) => ({ default: module.CityArchive })))
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parseRoute(location.pathname))
@@ -68,6 +69,8 @@ export default function App() {
     content = <JourneyPage onNavigate={navigate} />
   } else if (route.page === 'methodology') {
     content = <MethodologyPage onNavigate={navigate} />
+  } else if (route.page === 'cities') {
+    content = <CityArchive initialId={route.nodeId} onNavigate={navigate} />
   } else if (route.page === 'detroit') {
     content = <DetroitEdition initialId={route.nodeId} onNavigate={navigate} />
   } else if (route.page === 'trance' || route.page === 'chicago') {

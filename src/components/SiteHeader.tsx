@@ -16,6 +16,7 @@ export function SiteHeader({ edition, onNavigate, localLinks = [] }: { edition: 
 
       <nav aria-label="Primary navigation">
         <button onClick={() => go('/')}>Global Atlas</button>
+        <button onClick={() => go('/cities')}>Cities</button>
         <button onClick={() => go('/machines')}>Machines</button>
         <button onClick={() => go('/journey/tb303')}>Journeys</button>
         <button onClick={() => go('/detroit')}>Detroit</button>
@@ -32,6 +33,7 @@ export function SiteHeader({ edition, onNavigate, localLinks = [] }: { edition: 
     {open ? (
       <nav className="mobile-menu" aria-label="Mobile navigation">
         <button onClick={() => go('/')}>01 Global Atlas</button>
+        <button onClick={() => go('/cities')}>02 Cities</button>
         <button onClick={() => go('/machines')}>02 Machines</button>
         <button onClick={() => go('/journey/tb303')}>03 Journeys</button>
         <button onClick={() => go('/detroit')}>04 Detroit</button>

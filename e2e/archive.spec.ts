@@ -75,6 +75,7 @@ test('machine dossiers and methodology are directly reachable', async ({ page })
   await expect(page).toHaveURL(/methodology/)
   await expect(page.getByRole('heading', { name: /map is an argument/i })).toBeVisible()
 })
+test('city archive is discoverable and restores deep links',async({page})=>{await page.goto('/');await page.getByTestId('discover-cities').click();await expect(page).toHaveURL(/cities/);await page.getByRole('button',{name:/Melbourne/}).click();await expect(page).toHaveURL(/cities\/melbourne/);await expect(page.locator('#city-dossier').getByRole('heading',{name:'Melbourne'})).toBeVisible()})
 
 test('machine pages include a live lab panel', async ({ page }) => {
   await page.goto('/machines/tb303')

@@ -1,0 +1,15 @@
+import { useState } from 'react'
+import { cities } from '../../data/cities'
+import { Breadcrumbs, SiteHeader } from '../SiteHeader'
+import { CitationList, CitationMarker } from '../CitationList'
+
+export function CityArchive({ initialId, onNavigate }: { initialId?: string; onNavigate: (path: string) => void }) {
+  const [selectedId, setSelectedId] = useState(initialId && cities.some((city) => city.id === initialId) ? initialId : 'ibiza')
+  const selected = cities.find((city) => city.id === selectedId) ?? cities[0]
+  const select = (id: string) => { setSelectedId(id); window.history.pushState({}, '', `/cities/${id}`); window.setTimeout(() => document.querySelector('#city-dossier')?.scrollIntoView({ behavior: 'smooth' }), 30) }
+  return <main className="city-edition"><SiteHeader edition="CITY ARCHIVE" onNavigate={onNavigate} localLinks={[{ label: 'Network', href: '#city-network' }, { label: 'Dossier', href: '#city-dossier' }]} /><Breadcrumbs current="CITIES" onNavigate={onNavigate} />
+    <section className="city-hero"><span>SCENES · ROOMS · INFRASTRUCTURE</span><h1>MUSIC<br /><em>HAPPENS SOMEWHERE</em></h1><p>Cities are not decorative coordinates. Radio, property, migration, nightlife law, transport, communities, and local machines shape what becomes possible.</p><a href="#city-network">ENTER CITY NETWORK ↓</a></section>
+    <section className="city-network" id="city-network"><header><span>01 / CITY INDEX</span><h2>TWELVE<br />FREQUENCIES</h2><p>Origin cities, exchange points, club laboratories, and regional mutations across electronic dance music.</p></header><div className="city-grid">{cities.map((city, index) => <button key={city.id} onClick={() => select(city.id)} className={selected.id === city.id ? 'active' : ''} style={{ '--city-color': city.accent } as React.CSSProperties}><span>{String(index + 1).padStart(2, '0')} · {city.activeFrom}</span><strong>{city.name}</strong><small>{city.country}</small><p>{city.role}</p><i /></button>)}</div></section>
+    <section className="city-dossier" id="city-dossier" style={{ '--city-color': selected.accent } as React.CSSProperties}><div className="city-primary"><span>{selected.coordinates[1].toFixed(4)}° · {selected.coordinates[0].toFixed(4)}°</span><h2>{selected.name}</h2><strong>{selected.role}</strong><p>{selected.summary}<CitationMarker number={1} /></p><CitationList ids={selected.citationIds} title="CITY REFERENCES" /></div><div className="city-connections"><section><span>ARTISTS / COLLECTIVES</span>{selected.artists.map((item) => <p key={item}>{item}</p>)}</section><section><span>VENUES / ROOMS</span>{selected.venues.map((item) => <p key={item}>{item}</p>)}</section><section><span>LABELS</span>{selected.labels.map((item) => <p key={item}>{item}</p>)}</section><section><span>MACHINES</span>{selected.machines.map((item) => <p key={item}>{item}</p>)}</section></div><aside><span>ESSENTIAL TRANSMISSIONS</span>{selected.transmissions.map((item, index) => <p key={item}><b>0{index + 1}</b>{item}</p>)}<span>CONNECTED SCENES</span>{selected.scenes.map((item) => <small key={item}>{item}</small>)}</aside></section>
+  </main>
+}

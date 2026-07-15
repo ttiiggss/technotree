@@ -6,6 +6,7 @@ export type Route =
   | { page: 'machines'; nodeId?: string }
   | { page: 'journey' }
   | { page: 'methodology' }
+  | { page: 'cities'; nodeId?: string }
   | { page: 'not-found' }
 
 export function parseRoute(pathname: string): Route {
@@ -16,6 +17,9 @@ export function parseRoute(pathname: string): Route {
   if (machine) return { page: 'machines', nodeId: decodeURIComponent(machine[1]) }
   if (pathname === '/journey/tb303') return { page: 'journey' }
   if (pathname === '/methodology') return { page: 'methodology' }
+  if (pathname === '/cities') return { page: 'cities' }
+  const city = pathname.match(/^\/cities\/([^/]+)\/?$/)
+  if (city) return { page: 'cities', nodeId: decodeURIComponent(city[1]) }
   if (pathname === '/detroit') return { page: 'detroit' }
   const signal = pathname.match(/^\/signal\/([^/]+)\/?$/)
   if (signal) return { page: 'global', nodeId: decodeURIComponent(signal[1]) }
