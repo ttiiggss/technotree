@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b0d0c"/>
+  <g fill="none" stroke="#56f5ce" opacity=".3">
+    <circle cx="930" cy="315" r="220"/><circle cx="930" cy="315" r="130"/><path d="M0 315h1200"/>
+  </g>
+  <circle cx="930" cy="315" r="7" fill="#e9ff58"/>
+  <text x="80" y="120" fill="#e9ff58" font-family="monospace" font-size="18" letter-spacing="5">A LIVING ARCHIVE · 1977—NOW</text>
+  <text x="72" y="285" fill="#e9ebe4" font-family="Arial Black,sans-serif" font-size="100" letter-spacing="-6">SIGNAL</text>
+  <text x="72" y="385" fill="none" stroke="#b6bab2" font-family="Arial Black,sans-serif" font-size="100" letter-spacing="-6">ANCESTRY</text>
+  <text x="80" y="490" fill="#777c75" font-family="monospace" font-size="20" letter-spacing="2">TECHNO · HOUSE · ACID · TRANCE</text>
+</svg>

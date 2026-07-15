@@ -1,0 +1,3 @@
+import { resolveCitations } from '../data/citations'
+export function CitationMarker({number}:{number:number}){return <sup className="citation-marker" aria-label={`Citation ${number}`}>[{number}]</sup>}
+export function CitationList({ids,title='CLAIM REFERENCES'}:{ids:string[];title?:string}){const resolved=resolveCitations(ids);if(!resolved.length)return null;return <section className="citation-list"><span>{title}</span>{resolved.map(({citation,source},index)=><article key={citation.id}><b>[{index+1}]</b><div><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a><small>{source.author} · {source.publisher}{source.published?` · ${source.published}`:''}</small><p>{citation.note}</p><i>Accessed {source.accessed}</i></div></article>)}</section>}
