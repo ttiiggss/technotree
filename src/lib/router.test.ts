@@ -11,6 +11,10 @@ describe('route parser', () => {
   it('restores global signal links', () => {
     expect(parseRoute('/signal/tb303')).toEqual({ page: 'global', nodeId: 'tb303' })
   })
+  it('restores expansion signal links', () => {
+    expect(parseRoute('/chicago/signal/phuture')).toEqual({ page: 'chicago', nodeId: 'phuture' })
+    expect(parseRoute('/trance/signal/hardfloor')).toEqual({ page: 'trance', nodeId: 'hardfloor' })
+  })
   it('restores city archive links',()=>{expect(parseRoute('/cities')).toEqual({page:'cities'});expect(parseRoute('/cities/melbourne')).toEqual({page:'cities',nodeId:'melbourne'})})
 
   it('restores direct node links', () => {

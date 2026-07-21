@@ -1,20 +1,21 @@
 import type { ExpansionBranch } from '../../data/expansions'
 import { BranchMap } from './BranchMap'
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { editionProfiles, editionRelationships, type EditionId } from '../../data/editionArchive'
 import { EditionAtlas } from './EditionAtlas'
 import { EditionDossier } from './EditionDossier'
 import { Breadcrumbs, SiteHeader } from '../SiteHeader'
 
-export function ExpansionEdition({ edition, title, outline, intro, branches, sources, onNavigate }: { edition: string; title: string; outline: string; intro: string; branches: ExpansionBranch[]; sources: { title: string; publisher: string }[]; onNavigate: (path: string) => void }) {
+export function ExpansionEdition({ edition, initialId, title, outline, intro, branches, sources, onNavigate }: { edition: string; initialId?: string; title: string; outline: string; intro: string; branches: ExpansionBranch[]; sources: { title: string; publisher: string }[]; onNavigate: (path: string, scroll?: boolean) => void }) {
   const editionId: EditionId = edition.includes('CHICAGO') ? 'chicago' : 'trance'
-  const profiles = editionProfiles.filter((profile) => profile.edition === editionId)
-  const routeId = window.location.pathname.match(/\/signal\/([^/]+)/)?.[1]
-  const [selectedId, setSelectedId] = useState(routeId && profiles.some((profile) => profile.id === routeId) ? routeId : profiles[0].id)
+  const profiles = useMemo(() => editionProfiles.filter((profile) => profile.edition === editionId), [editionId])
+  const [selectedId, setSelectedId] = useState(initialId && profiles.some((profile) => profile.id === initialId) ? initialId : profiles[0].id)
+  useEffect(() => {
+    setSelectedId(initialId && profiles.some((profile) => profile.id === initialId) ? initialId : profiles[0].id)
+  }, [initialId, profiles])
   const selected = profiles.find((profile) => profile.id === selectedId) ?? profiles[0]
   const select = (id: string) => {
-    setSelectedId(id)
-    window.history.pushState({}, '', `/${editionId}/signal/${id}`)
+    onNavigate(`/${editionId}/signal/${id}`, false)
     window.setTimeout(() => document.querySelector('#edition-profile')?.scrollIntoView({ behavior: 'smooth' }), 30)
   }
   return <main id="page-main" className="expansion-edition" tabIndex={-1}>

@@ -53,10 +53,10 @@ export default function App() {
     if (main) main.focus()
   }, [route])
 
-  const navigate = (path: string) => {
+  const navigate = (path: string, scroll = true) => {
     history.pushState({}, '', path)
     setRoute(parseRoute(path))
-    scrollTo({ top: 0, behavior: 'auto' })
+    if (scroll) scrollTo({ top: 0, behavior: 'auto' })
   }
 
   let content
@@ -74,7 +74,7 @@ export default function App() {
   } else if (route.page === 'detroit') {
     content = <DetroitEdition initialId={route.nodeId} onNavigate={navigate} />
   } else if (route.page === 'trance' || route.page === 'chicago') {
-    content = <ExpansionLoader edition={route.page} onNavigate={navigate} />
+    content = <ExpansionLoader edition={route.page} initialId={route.nodeId} onNavigate={navigate} />
   } else {
     content = (
       <main id="page-main" className="error-screen" tabIndex={-1}>
@@ -93,7 +93,7 @@ export default function App() {
   )
 }
 
-function ExpansionLoader({ edition, onNavigate }: { edition: 'trance' | 'chicago'; onNavigate: (path: string) => void }) {
+function ExpansionLoader({ edition, initialId, onNavigate }: { edition: 'trance' | 'chicago'; initialId?: string; onNavigate: (path: string) => void }) {
   const [data, setData] = useState<typeof import('./data/expansions') | null>(null)
 
   useEffect(() => {
@@ -103,6 +103,6 @@ function ExpansionLoader({ edition, onNavigate }: { edition: 'trance' | 'chicago
   if (!data) return <main id="page-main" className="route-loader">LOADING EDITION</main>
 
   return edition === 'trance'
-    ? <ExpansionEdition edition="ED. 003 / TRANCE" title="THE LONG" outline="DISSOLVE" intro="A European and global mutation across techno, acid, ambient, and rave." branches={data.tranceBranches} sources={data.expansionSources} onNavigate={onNavigate} />
-    : <ExpansionEdition edition="ED. 004 / CHICAGO" title="THE HOUSE" outline="THAT JACK BUILT" intro="Before house was a genre, it was a room, a community, and a way of hearing records." branches={data.chicagoBranches} sources={data.expansionSources} onNavigate={onNavigate} />
+    ? <ExpansionEdition edition="ED. 003 / TRANCE" initialId={initialId} title="THE LONG" outline="DISSOLVE" intro="A European and global mutation across techno, acid, ambient, and rave." branches={data.tranceBranches} sources={data.expansionSources} onNavigate={onNavigate} />
+    : <ExpansionEdition edition="ED. 004 / CHICAGO" initialId={initialId} title="THE HOUSE" outline="THAT JACK BUILT" intro="Before house was a genre, it was a room, a community, and a way of hearing records." branches={data.chicagoBranches} sources={data.expansionSources} onNavigate={onNavigate} />
 }

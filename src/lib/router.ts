@@ -1,8 +1,8 @@
 export type Route =
   | { page: 'global'; nodeId?: string }
   | { page: 'detroit'; nodeId?: string }
-  | { page: 'trance' }
-  | { page: 'chicago' }
+  | { page: 'trance'; nodeId?: string }
+  | { page: 'chicago'; nodeId?: string }
   | { page: 'machines'; nodeId?: string }
   | { page: 'journey' }
   | { page: 'methodology' }
@@ -26,9 +26,11 @@ export function parseRoute(pathname: string): Route {
   const artist = pathname.match(/^\/(?:artist|label|collective|institution)\/([^/]+)\/?$/)
   if (artist) return { page: 'detroit', nodeId: decodeURIComponent(artist[1]) }
   if (pathname === '/trance' || pathname === '/chapter/trance') return { page: 'trance' }
-  if (/^\/trance\/signal\/[^/]+\/?$/.test(pathname)) return { page: 'trance' }
+  const tranceSignal = pathname.match(/^\/trance\/signal\/([^/]+)\/?$/)
+  if (tranceSignal) return { page: 'trance', nodeId: decodeURIComponent(tranceSignal[1]) }
   if (pathname === '/chicago' || pathname === '/chapter/chicago') return { page: 'chicago' }
-  if (/^\/chicago\/signal\/[^/]+\/?$/.test(pathname)) return { page: 'chicago' }
+  const chicagoSignal = pathname.match(/^\/chicago\/signal\/([^/]+)\/?$/)
+  if (chicagoSignal) return { page: 'chicago', nodeId: decodeURIComponent(chicagoSignal[1]) }
   return { page: 'not-found' }
 }
 

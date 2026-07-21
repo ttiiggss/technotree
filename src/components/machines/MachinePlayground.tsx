@@ -83,6 +83,44 @@ const triggerNoise = (
   source.stop(time + duration)
 }
 
+const triggerKick = (context: AudioContext, output: AudioNode, { frequency, decay, time, volume }: { frequency: number; decay: number; time: number; volume: number }) => {
+  const oscillator = context.createOscillator()
+  const gain = context.createGain()
+  oscillator.type = 'sine'
+  oscillator.frequency.setValueAtTime(frequency * 2.4, time)
+  oscillator.frequency.exponentialRampToValueAtTime(frequency, time + Math.min(decay * 0.45, 0.08))
+  gain.gain.setValueAtTime(0.0001, time)
+  gain.gain.exponentialRampToValueAtTime(clamp(volume, 0.001, 1), time + 0.003)
+  gain.gain.exponentialRampToValueAtTime(0.0001, time + decay)
+  oscillator.connect(gain).connect(output)
+  oscillator.start(time)
+  oscillator.stop(time + decay)
+}
+
+const triggerMetal = (context: AudioContext, output: AudioNode, { base, decay, time, volume }: { base: number; decay: number; time: number; volume: number }) => {
+  const mix = context.createGain()
+  const filter = context.createBiquadFilter()
+  const gain = context.createGain()
+  const ratios = [1, 1.342, 1.654, 1.902, 2.417, 2.917]
+
+  mix.gain.value = 0.12
+  filter.type = 'highpass'
+  filter.frequency.value = 6500
+  gain.gain.setValueAtTime(0.0001, time)
+  gain.gain.exponentialRampToValueAtTime(clamp(volume, 0.001, 1), time + 0.002)
+  gain.gain.exponentialRampToValueAtTime(0.0001, time + decay)
+  mix.connect(filter).connect(gain).connect(output)
+
+  for (const ratio of ratios) {
+    const oscillator = context.createOscillator()
+    oscillator.type = 'square'
+    oscillator.frequency.value = base * ratio
+    oscillator.connect(mix)
+    oscillator.start(time)
+    oscillator.stop(time + decay)
+  }
+}
+
 const profile303: Profile = {
   id: 'tb303',
   description: 'A bassline model with 16-step accents and a modulated resonant filter, based on the classic acid workflow.',
@@ -149,128 +187,98 @@ const profile303: Profile = {
 
 const profile808: Profile = {
   id: 'tr808',
-  description: 'A drum-oriented model with kick, snare, and hi-hat voices inspired by the language of dance programming.',
+  description: 'An original analog-style study with synthesized kick, snare, metallic hats, clap, and cowbell. It uses no Roland samples or circuit emulation.',
   controls: [
     { id: 'tempo', label: 'TEMPO', min: 80, max: 190, step: 1, unit: 'BPM', default: 124 },
-    { id: 'kick', label: 'KICK TONE', min: 40, max: 110, step: 1, unit: 'Hz', default: 52 },
-    { id: 'snare', label: 'SNARE BRIGHT', min: 500, max: 2300, step: 25, unit: 'Hz', default: 1200 },
+    { id: 'kick', label: 'KICK TUNE', min: 40, max: 110, step: 1, unit: 'Hz', default: 52 },
+    { id: 'kickDecay', label: 'KICK DECAY', min: 0.12, max: 0.7, step: 0.01, unit: 'S', default: 0.38 },
+    { id: 'snare', label: 'SNARE SNAP', min: 700, max: 3600, step: 25, unit: 'Hz', default: 1800 },
     { id: 'hat', label: 'HAT DECAY', min: 0.03, max: 0.24, step: 0.005, unit: 'S', default: 0.09 },
+    { id: 'accent', label: 'ACCENT', min: 0.25, max: 1, step: 0.05, unit: '', default: 0.72 },
   ],
   step(context, output, noise, tickStep, values, time) {
     const step = tickStep % 16
-    const kick = [0, 4, 8, 12]
+    const accent = step % 4 === 0 ? values.accent ?? 0.72 : (values.accent ?? 0.72) * 0.72
+    const kick = [0, 4, 7, 8, 12]
     const snare = [4, 12]
+    const clap = [4, 12]
+    const cowbell = [3, 11]
     const openHat = [2, 6, 10, 14]
     const closedHat = [1, 3, 5, 7, 9, 11, 13, 15]
 
     if (kick.includes(step)) {
-      const osc = context.createOscillator()
-      const gain = context.createGain()
-      const now = time
-      const base = values.kick || 52
-      osc.type = 'sine'
-      osc.frequency.value = base
-      gain.gain.setValueAtTime(0.0001, now)
-      gain.gain.exponentialRampToValueAtTime(0.9, now + 0.004)
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21)
-      osc.connect(gain).connect(output)
-      osc.start(now)
-      osc.stop(now + 0.22)
+      triggerKick(context, output, { frequency: values.kick ?? 52, decay: values.kickDecay ?? 0.38, time, volume: 0.78 * accent })
     }
 
     if (snare.includes(step)) {
       triggerNoise(context, output, noise, {
         filterType: 'bandpass',
-        filterFreq: clamp(values.snare || 1200, 500, 2300),
+        filterFreq: clamp(values.snare ?? 1800, 700, 3600),
         duration: 0.12,
-        time: time + (step % 2 ? 0.015 : 0),
-        volume: 0.25,
+        time,
+        volume: 0.22 * accent,
       })
+      triggerTone(context, output, { frequency: 190, type: 'triangle', duration: 0.09, time, volume: 0.07 * accent })
     }
 
     if (closedHat.includes(step)) {
-      triggerNoise(context, output, noise, {
-        filterType: 'highpass',
-        filterFreq: 9000,
-        duration: clamp(values.hat || 0.09, 0.03, 0.24),
-        time,
-        volume: 0.12,
-      })
+      triggerMetal(context, output, { base: 330, decay: clamp(values.hat ?? 0.09, 0.03, 0.24), time, volume: 0.18 * accent })
     }
     if (openHat.includes(step)) {
-      triggerNoise(context, output, noise, {
-        filterType: 'highpass',
-        filterFreq: 7000,
-        duration: 0.2,
-        time,
-        volume: 0.2,
-      })
+      triggerMetal(context, output, { base: 330, decay: 0.36, time, volume: 0.22 * accent })
+    }
+    if (clap.includes(step)) {
+      for (const offset of [0, 0.018, 0.036]) triggerNoise(context, output, noise, { filterType: 'bandpass', filterFreq: 1800, duration: 0.07, time: time + offset, volume: 0.12 * accent })
+    }
+    if (cowbell.includes(step)) {
+      triggerTone(context, output, { frequency: 540, type: 'square', duration: 0.1, time, volume: 0.06 * accent })
+      triggerTone(context, output, { frequency: 800, type: 'square', duration: 0.1, time, volume: 0.045 * accent })
     }
   },
 }
 
 const profile909: Profile = {
   id: 'tr909',
-  description: 'A tighter hybrid drum model with stronger attack and an explicit swing-oriented 16-step pattern.',
+  description: 'An original hybrid-style study with punchy analog-like drums and a synthetic digital-like cymbal layer. It uses no Roland sample assets.',
   controls: [
     { id: 'tempo', label: 'TEMPO', min: 90, max: 190, step: 1, unit: 'BPM', default: 128 },
-    { id: 'swing', label: 'SWING', min: 0, max: 55, step: 1, unit: 'MS', default: 12 },
-    { id: 'kick', label: 'KICK LEVEL', min: 0.15, max: 1, step: 0.05, unit: '', default: 0.75 },
-    { id: 'snare', label: 'SNARE CATCH', min: 500, max: 2900, step: 30, unit: 'Hz', default: 1560 },
+    { id: 'swing', label: 'SHUFFLE', min: 0, max: 55, step: 1, unit: 'MS', default: 12 },
+    { id: 'kick', label: 'KICK TUNE', min: 42, max: 105, step: 1, unit: 'Hz', default: 57 },
+    { id: 'kickDecay', label: 'KICK DECAY', min: 0.08, max: 0.35, step: 0.01, unit: 'S', default: 0.19 },
+    { id: 'snare', label: 'SNARE TONE', min: 700, max: 3200, step: 25, unit: 'Hz', default: 1750 },
+    { id: 'cymbal', label: 'CYMBAL DECAY', min: 0.05, max: 0.55, step: 0.01, unit: 'S', default: 0.18 },
   ],
   step(context, output, noise, tickStep, values, time) {
     const step = tickStep % 16
-    const index = tickStep % 16
-    const swing = (index % 2 ? clamp(values.swing || 0, 0, 55) / 1000 : 0)
+    const swing = (step % 2 ? clamp(values.swing ?? 0, 0, 55) / 1000 : 0)
     const playTime = time + swing
-    const accent = index % 4 === 0 ? 0.9 : 0.6
-    const kickPattern = [0, 1, 4, 5, 8, 9, 12, 13]
+    const accent = step % 4 === 0 ? 0.92 : 0.66
+    const kickPattern = [0, 4, 8, 12]
     const snarePattern = [4, 12]
-    const hiHatPattern = [2, 3, 6, 7, 10, 11, 14, 15]
+    const hiHatPattern = [2, 6, 10, 14]
+    const ridePattern = [0, 8]
 
-    if (kickPattern.includes(index)) {
-      const kick = context.createOscillator()
-      const gain = context.createGain()
-      kick.type = 'triangle'
-      kick.frequency.setValueAtTime(85, playTime)
-      kick.frequency.exponentialRampToValueAtTime(40, playTime + 0.14)
-      gain.gain.setValueAtTime(0.0001, playTime)
-      gain.gain.exponentialRampToValueAtTime(0.8 * accent * (values.kick || 0.75), playTime + 0.004)
-      gain.gain.exponentialRampToValueAtTime(0.0001, playTime + 0.18)
-      kick.connect(gain).connect(output)
-      kick.start(playTime)
-      kick.stop(playTime + 0.18)
+    if (kickPattern.includes(step)) {
+      triggerKick(context, output, { frequency: values.kick ?? 57, decay: values.kickDecay ?? 0.19, time: playTime, volume: 0.88 * accent })
+      triggerNoise(context, output, noise, { filterType: 'highpass', filterFreq: 4500, duration: 0.018, time: playTime, volume: 0.025 * accent })
     }
 
-    if (snarePattern.includes(index)) {
+    if (snarePattern.includes(step)) {
       triggerNoise(context, output, noise, {
         filterType: 'bandpass',
-        filterFreq: clamp(values.snare || 1560, 500, 2900),
+        filterFreq: clamp(values.snare ?? 1750, 700, 3200),
         duration: 0.09,
         time: playTime,
-        volume: 0.28,
+        volume: 0.25 * accent,
       })
+      triggerTone(context, output, { frequency: 210, type: 'triangle', duration: 0.07, time: playTime, volume: 0.055 * accent })
     }
 
-    if (hiHatPattern.includes(index)) {
-      triggerNoise(context, output, noise, {
-        filterType: 'highpass',
-        filterFreq: 6500,
-        duration: 0.05,
-        time: playTime,
-        volume: 0.14,
-      })
+    if (hiHatPattern.includes(step)) {
+      triggerMetal(context, output, { base: 410, decay: values.cymbal ?? 0.18, time: playTime, volume: 0.16 * accent })
     }
-
-    if (step === 2 || step === 11) {
-      triggerTone(context, output, {
-        frequency: 900,
-        type: 'triangle',
-        duration: 0.03,
-        time: playTime,
-        volume: 0.05,
-        waveType: 'triangle',
-      })
+    if (ridePattern.includes(step)) {
+      triggerMetal(context, output, { base: 520, decay: (values.cymbal ?? 0.18) * 2.2, time: playTime, volume: 0.11 * accent })
     }
   },
 }
@@ -565,7 +573,8 @@ export function MachinePlayground({ machine }: { machine: Machine }) {
     context: AudioContext
     noise: AudioBuffer
     master: GainNode
-    timer: number
+    scheduler: number
+    nextTime: number
     step: number
   } | null>(null)
 
@@ -582,38 +591,44 @@ export function MachinePlayground({ machine }: { machine: Machine }) {
     return () => stop()
   }, [])
 
-  useEffect(() => {
-    if (!playing) return
-    stop()
-    start()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values.tempo])
-
   const start = () => {
     stop()
     const context = new AudioContext()
     const master = context.createGain()
-    master.connect(context.destination)
+    const limiter = context.createDynamicsCompressor()
+    limiter.threshold.value = -12
+    limiter.knee.value = 0
+    limiter.ratio.value = 12
+    limiter.attack.value = 0.003
+    limiter.release.value = 0.08
+    master.connect(limiter).connect(context.destination)
     master.gain.value = 0.4
     const noise = noiseBuffer(context)
-    const interval = Math.max(40, 60000 / Math.max(valuesRef.current.tempo || 120, 20) / 4)
     let step = 0
-
-    runtime.current = {
+    const state = {
       context,
       noise,
       master,
-      timer: window.setInterval(() => {
-        if (!runtime.current) return
-        const profileNow = profiles[machine.id] ?? fallbackProfile
-        const now = context.currentTime
-        profileNow.step(context, master, runtime.current.noise, step, valuesRef.current, now)
-        step += 1
-        if (!runtime.current) return
-        runtime.current.step = step
-      }, interval),
+      scheduler: 0,
+      nextTime: context.currentTime,
       step: 0,
     }
+    runtime.current = state
+
+    const schedule = () => {
+      if (runtime.current !== state) return
+      const profileNow = profiles[machine.id] ?? fallbackProfile
+      while (state.nextTime < context.currentTime + 0.1) {
+        profileNow.step(context, master, noise, step, valuesRef.current, state.nextTime)
+        step += 1
+        state.step = step
+        state.nextTime += 60 / Math.max(valuesRef.current.tempo ?? 120, 20) / 4
+      }
+    }
+
+    void context.resume()
+    schedule()
+    state.scheduler = window.setInterval(schedule, 25)
 
     setPlaying(true)
   }
@@ -621,9 +636,12 @@ export function MachinePlayground({ machine }: { machine: Machine }) {
   const stop = () => {
     const current = runtime.current
     if (!current) return
-    window.clearInterval(current.timer)
-    current.context.close()
+    window.clearInterval(current.scheduler)
+    current.master.gain.cancelScheduledValues(current.context.currentTime)
+    current.master.gain.setValueAtTime(current.master.gain.value, current.context.currentTime)
+    current.master.gain.linearRampToValueAtTime(0.0001, current.context.currentTime + 0.04)
     runtime.current = null
+    window.setTimeout(() => void current.context.close(), 50)
     setPlaying(false)
   }
 
@@ -637,8 +655,8 @@ export function MachinePlayground({ machine }: { machine: Machine }) {
   }
 
   return <>
-    <div className="acid-console" role="region" aria-label={`${machine.name} test bench`}>
-      <button onClick={handleToggle} data-testid="machine-play-toggle">{playing ? '■ STOP SEQUENCE' : '▶ START SEQUENCE'}</button>
+    <div className="acid-console" role="region" aria-label={`${machine.name} test bench`} aria-describedby="machine-lab-description">
+      <button aria-pressed={playing} onClick={handleToggle} data-testid="machine-play-toggle">{playing ? '■ STOP SEQUENCE' : '▶ START SEQUENCE'}</button>
       {profile.controls.map((control) => (
         <label key={control.id}>
           {control.label}
@@ -648,13 +666,14 @@ export function MachinePlayground({ machine }: { machine: Machine }) {
             max={control.max}
             step={control.step}
             value={values[control.id] ?? control.default}
+            aria-valuetext={`${Math.round((values[control.id] ?? control.default) * 1000) / 1000}${control.unit ? ` ${control.unit}` : ''}`}
             onChange={(event) => apply(control.id, Number(event.target.value))}
           />
           <b>{Math.round((values[control.id] ?? control.default) * 1000) / 1000} {control.unit}</b>
         </label>
       ))}
     </div>
-    <section className="machine-lab-note">
+    <p className="sr-only" role="status">{playing ? 'Sequence playing.' : 'Sequence stopped.'}</p><section className="machine-lab-note" id="machine-lab-description">
       <span>NOTE</span>
       <p>{profile.description}</p>
     </section>

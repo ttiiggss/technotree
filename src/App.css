@@ -43,7 +43,7 @@ main { overflow: hidden; }
 .atlas-controls { display: flex; justify-content: space-between; gap: 30px; align-items: center; padding: 17px 0; border-top: 1px solid var(--line); }
 .search { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #41443f; padding: 6px 2px; }
 .search span { color: var(--acid); }
-.search input { color: #dfe1da; border: 0; background: transparent; font: 10px 'IBM Plex Mono'; letter-spacing: .16em; outline: none; width: 160px; }
+.search input { color: #dfe1da; border: 0; background: transparent; font: 10px 'IBM Plex Mono'; letter-spacing: .16em; width: 160px; }
 .genre-filters { display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none; }
 .genre-filters button { border: 1px solid transparent; background: transparent; color: #727670; white-space: nowrap; padding: 7px 9px; font: 9px 'IBM Plex Mono'; text-transform: uppercase; cursor: pointer; }
 .genre-filters button i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin-right: 6px; opacity: .6; }
@@ -215,3 +215,20 @@ footer p { max-width: 320px; font-size: 15px; } footer > span { text-align: righ
 .route-loader{min-height:100vh;display:grid;place-content:center;background:#0b0d0c;color:var(--acid);font:9px 'IBM Plex Mono';letter-spacing:.2em}
 .citation-marker{margin-left:4px;color:#4e695d;font:8px 'IBM Plex Mono';vertical-align:super}.citation-list{margin-top:32px;padding-top:18px;border-top:1px solid rgba(100,100,100,.4);color:inherit}.citation-list>span{font:8px 'IBM Plex Mono';letter-spacing:.12em}.citation-list article{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid rgba(100,100,100,.25)}.citation-list article>b{font:8px 'IBM Plex Mono'}.citation-list a{font-size:13px;color:inherit}.citation-list small,.citation-list i{display:block;margin-top:4px;color:#6e746d;font:8px 'IBM Plex Mono';font-style:normal}.citation-list p{margin:7px 0;font-size:12px;line-height:1.4}
 @media(max-width:600px){.kicker,.signal-label,.global-field header>span,.edition-atlas header>span,.acid-journey header>span,.branch-intro>span,.machine-catalog header>span{font-size:10px}.global-node span,.edition-atlas-map>button,.local-nav,.breadcrumbs,.branch-artists>button span,.branch-artists>button small{font-size:9px}.global-controls button,.global-controls input,.global-controls select{font-size:10px}.global-lane,.edition-lane{font-size:8px}.methodology>div span{font-size:9px}.global-field header p,.edition-atlas header p,.acid-journey header p{font-size:15px;line-height:1.5}.global-map{min-height:720px}.global-node{padding:6px}.journey-reader article>p{font-size:16px;line-height:1.55}}
+
+/* Contrast tokens keep intentionally compact editorial metadata legible. */
+.brand small, .edition, .hero-orbit span, .detroit-coordinates, .atlas-meta, .relationship-controls > span, .relationship-controls button, .atlas-status, .atlas-legend, .chapter-years, .chapter-steps p, footer, .branch-intro small, .branch-artists small, .branch-artists > button small, .branch-stack aside b, .global-field header p, .global-controls button, .global-node, .edition-launchpad b, .edition-launchpad small, .edition-atlas header p, .acid-journey header p, .acid-console label, .journey-reader nav button, .machine-catalog button span, .machine-catalog button small, .machine-lab-note p, .city-grid span, .city-grid small { color: var(--dark-muted); }
+.relationship-controls button, .global-controls select, .edition-atlas-toolbar button, .search, .global-controls input { border-color: var(--dark-border); }
+.edition-atlas-map > button.dimmed { opacity: .7; }
+
+.dossier .signal-label { display: inline-block; padding: 6px 9px; border: 1px solid currentColor; background: #111310; }
+.dossier-index span, .facts span, .dossier-main .aliases, .release b, .release small, .releases a small, .releases > p, .archive-index header p, .archive-list button > span, .archive-list small, .methodology > div span, .edition-dossier > div > span, .edition-dossier aside > span, .citation-list small, .citation-list i { color: var(--light-muted); }
+.citation-marker, .global-method > div p a { color: var(--light-accent); }
+
+:is(.dossier, .archive-index, .methodology, .edition-dossier, .machine-dossier, .city-dossier, .source-register) :focus-visible { outline-color: var(--light-focus); }
+
+.local-nav span, .breadcrumbs, .breadcrumbs strong, .discovery-strip small, .genre-filters button { color: var(--dark-muted); }
+.acid-journey .citation-marker { color: var(--dark-muted); }
+.acid-journey .citation-list small, .acid-journey .citation-list i { color: var(--dark-muted); }
+.methodology > p { color: var(--light-muted); }
+.archive-index header > span { color: var(--light-accent); }

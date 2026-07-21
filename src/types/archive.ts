@@ -13,7 +13,7 @@ export type Source = {
   note?: string
 }
 
-export type Citation = { id: string; sourceId: string; locator?: string; note: string }
+export type Citation = { id: string; sourceId: string; locator: string; note: string }
 
 export type Release = {
   title: string

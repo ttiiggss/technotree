@@ -8,9 +8,15 @@ describe('global archive', () => {
   })
 
   it('contains every planned scene and entity layer', () => {
-    expect(new Set(globalNodes.map((node) => node.scene))).toEqual(new Set(['detroit', 'chicago', 'trance', 'europe-uk', 'infrastructure']))
+    expect(new Set(globalNodes.map((node) => node.scene))).toEqual(new Set(['detroit', 'chicago', 'trance', 'europe-uk', 'infrastructure', 'global-cities']))
     expect(globalNodes.some((node) => node.kind === 'machine')).toBe(true)
     expect(globalNodes.some((node) => node.kind === 'venue')).toBe(true)
     expect(globalNodes.some((node) => node.kind === 'city')).toBe(true)
+  })
+
+  it('includes documented Melbourne label infrastructure', () => {
+    const melbourneRelationships = globalRelationships.filter((relationship) => relationship.from === 'melbourne-city' || relationship.from === 'butter-sessions')
+    expect(melbourneRelationships).toHaveLength(2)
+    expect(melbourneRelationships.every((relationship) => relationship.confidence === 'documented' && relationship.sourceIds.includes('butter-sessions-global'))).toBe(true)
   })
 })

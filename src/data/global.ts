@@ -1,7 +1,7 @@
 import { nodes as detroitNodes } from './detroit'
 import type { ArchiveNode, Relationship, Source } from '../types/archive'
 
-export type GlobalScene = 'detroit' | 'chicago' | 'trance' | 'europe-uk' | 'infrastructure'
+export type GlobalScene = 'detroit' | 'chicago' | 'trance' | 'europe-uk' | 'infrastructure' | 'global-cities'
 export type GlobalNode = ArchiveNode & { scene: GlobalScene; listen?: string; listenFor?: string }
 
 const node = (id: string, name: string, year: number, city: string, scene: GlobalScene, kind: ArchiveNode['kind'], role: string, summary: string, listen?: string, listenFor?: string): GlobalNode => ({ id, name, year, city, scene, kind, branch: 'continuum', role, summary, listen, listenFor })
@@ -12,6 +12,7 @@ export const globalSources: Source[] = [
   { id: 'last-night-dj', title: 'Last Night a DJ Saved My Life', publisher: 'Bill Brewster & Frank Broughton', url: 'https://www.groveatlantic.com/book/last-night-a-dj-saved-my-life/' },
   { id: 'altered-state', title: 'Altered State', publisher: 'Matthew Collin', url: 'https://www.serpents-tail.com/altered-state.html' },
   { id: 'warp-history', title: 'Warp Records History', publisher: 'Warp Records', url: 'https://warp.net/' },
+  { id: 'butter-sessions-global', title: 'Butter Sessions', publisher: 'Butter Sessions', url: 'https://buttersessions.bandcamp.com/' },
 ]
 
 const selectedDetroit = new Set(['mojo', 'cybotron', 'atkins', 'may', 'saunderson', 'ur', 'mills', 'hood', 'drexciya', 'carl-craig', 'stingray'])
@@ -51,6 +52,9 @@ export const globalNodes: GlobalNode[] = [
   node('orbital', 'Orbital', 1989, 'Sevenoaks / London', 'europe-uk', 'collective', 'Live rave electronics', 'The Hartnoll brothers brought melodic techno and live improvisation to rave scale.'),
   node('aphex', 'Aphex Twin', 1991, 'Cornwall', 'europe-uk', 'artist', 'Ambient-techno mutation', 'Richard D. James connected acid, rave, ambient, and idiosyncratic machine composition.'),
   node('emmanuel-top', 'Emmanuel Top', 1994, 'Tourcoing', 'europe-uk', 'artist', 'Acid techno-trance', 'Severe repetition and 303 pressure blurred acid techno and trance.'),
+  node('melbourne-city', 'Melbourne', 2010, 'Melbourne / Naarm', 'global-cities', 'city', 'Independent electronic-music infrastructure', 'A documented home for Melbourne/Naarm-based label infrastructure in this atlas.'),
+  node('butter-sessions', 'Butter Sessions', 2010, 'Melbourne / Naarm', 'global-cities', 'label', 'Independent label', 'A Melbourne/Naarm-based label founded by Sleep D.'),
+  node('sleep-d', 'Sleep D', 2010, 'Melbourne / Naarm', 'global-cities', 'collective', 'Artist and label founder', 'The label’s catalogue identifies Sleep D as its founder and includes its releases.'),
 ]
 
 const rel = (from: string, to: string, type: Relationship['type'] = 'influenced', confidence: Relationship['confidence'] = 'documented', sourceIds = ['energy-flash-global']): Relationship => ({ from, to, type, confidence, sourceIds })
@@ -59,8 +63,9 @@ export const globalRelationships: Relationship[] = [
   rel('chicago-city', 'warehouse', 'shared-scene', 'documented', ['last-night-dj']), rel('warehouse', 'knuckles', 'member-of', 'documented', ['last-night-dj']), rel('chicago-city', 'music-box', 'shared-scene', 'documented', ['last-night-dj']), rel('music-box', 'ron-hardy', 'member-of', 'documented', ['last-night-dj']), rel('ron-hardy', 'phuture', 'influenced', 'documented', ['energy-flash-global']), rel('tb303', 'phuture'), rel('phuture', 'trax', 'released-on'), rel('knuckles', 'larry-heard', 'shared-scene'), rel('larry-heard', 'marshall-jefferson', 'shared-scene'), rel('dance-mania', 'dj-deeon', 'released-on'), rel('dj-deeon', 'rp-boo', 'influenced', 'editorial'),
   rel('phuture', 'hardfloor', 'influenced'), rel('tb303', 'hardfloor'), rel('hardfloor', 'emmanuel-top', 'shared-scene'), rel('hardfloor', 'art-of-trance', 'influenced', 'editorial'), rel('dance-2-trance', 'jam-spoon', 'shared-scene'), rel('age-of-love', 'jam-spoon', 'collaborated'), rel('cosmic-baby', 'energy-52', 'shared-scene'), rel('frankfurt', 'dance-2-trance', 'shared-scene'), rel('frankfurt', 'jam-spoon', 'shared-scene'), rel('frankfurt', 'energy-52', 'shared-scene'), rel('sasha', 'digweed', 'collaborated'), rel('art-of-trance', 'hallucinogen', 'shared-scene', 'editorial'),
   rel('atkins', 'tresor', 'released-on'), rel('mills', 'tresor', 'released-on'), rel('hood', 'tresor', 'released-on'), rel('tr808', 'cybotron', 'influenced', 'editorial'), rel('tr909', 'knuckles', 'influenced', 'editorial'), rel('tr909', 'ur', 'influenced', 'editorial'), rel('bleep', 'warp', 'released-on', 'documented', ['warp-history']), rel('warp', 'aphex', 'released-on', 'documented', ['warp-history']), rel('bleep', 'orbital', 'shared-scene', 'editorial'), rel('orbital', 'sasha', 'shared-scene', 'editorial'),
+  rel('melbourne-city', 'butter-sessions', 'shared-scene', 'documented', ['butter-sessions-global']), rel('butter-sessions', 'sleep-d', 'released-on', 'documented', ['butter-sessions-global']),
 ]
 
 export const sceneMeta: Record<GlobalScene, { label: string; color: string }> = {
-  detroit: { label: 'Detroit', color: '#56f5ce' }, chicago: { label: 'Chicago', color: '#ff8c68' }, trance: { label: 'Trance continuum', color: '#a98cff' }, 'europe-uk': { label: 'Europe / UK rave', color: '#5aa8ff' }, infrastructure: { label: 'Machines', color: '#e9ff58' },
+  detroit: { label: 'Detroit', color: '#56f5ce' }, chicago: { label: 'Chicago', color: '#ff8c68' }, trance: { label: 'Trance continuum', color: '#a98cff' }, 'europe-uk': { label: 'Europe / UK rave', color: '#5aa8ff' }, infrastructure: { label: 'Machines', color: '#e9ff58' }, 'global-cities': { label: 'City archives', color: '#ff78c8' },
 }

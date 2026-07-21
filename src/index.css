@@ -8,6 +8,11 @@
   text-rendering: optimizeLegibility;
   --acid: #e9ff58;
   --line: rgba(223, 226, 214, 0.16);
+  --dark-muted: #99a09a;
+  --dark-border: #737a72;
+  --light-muted: #555951;
+  --light-accent: #3f584a;
+  --light-focus: #5e437e;
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +22,7 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-i
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
