@@ -139,6 +139,8 @@ test('Tokyo dossier only presents documented claims', async ({ page }) => {
   await page.goto('/cities/tokyo')
   const dossier = page.locator('#city-dossier')
   await expect(dossier.locator('.city-primary .citation-marker')).toHaveCount(4)
+  const uncited = await dossier.locator('.city-connections p, aside p, aside small').evaluateAll((claims) => claims.filter((claim) => !claim.querySelector('.citation-marker')).map((claim) => claim.textContent))
+  expect(uncited).toEqual([])
   await expect(dossier.locator('.city-connections section').filter({ hasText: 'ARTISTS / COLLECTIVES' }).getByLabel('Citation 1')).toHaveCount(1)
   await expect(dossier).not.toContainText('Maniac Love')
   await expect(dossier).not.toContainText('Sublime Records')

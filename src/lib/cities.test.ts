@@ -50,10 +50,11 @@ describe('city archive',()=>{
 
   it('limits Tokyo to documented claims',()=>{
     const tokyo=cities.find(city=>city.id==='tokyo')!
-    const documented=[...tokyo.artists,...tokyo.venues,...tokyo.transmissions]
+    const documented=[...tokyo.scenes,...tokyo.artists,...tokyo.venues,...tokyo.transmissions]
     expect(tokyo.summaryCitationIds).toHaveLength(4)
+    expect(tokyo.requiresClaimCitations).toBe(true)
     expect(documented.every(link=>cityLinkCitationIds(link).length>0)).toBe(true)
-    expect(documented.map(cityLinkName)).toEqual(['Ken Ishii','Takkyu Ishino','Wata Igarashi','Contact','Ken Ishii — Extra'])
+    expect(documented.map(cityLinkName)).toEqual(['Techno','Ken Ishii','Takkyu Ishino','Wata Igarashi','Contact','Ken Ishii — Extra'])
     expect(tokyo.labels).toEqual([])
     expect(tokyo.machines).toEqual([])
   })
