@@ -19,7 +19,7 @@ describe('city archive',()=>{
   })
 
   it('uses focused citations for the first city research batch',()=>{
-    const focusedCities=['ibiza','london','melbourne']
+    const focusedCities=['ibiza','london','melbourne','tokyo']
     for(const id of focusedCities){
       const city=cities.find(entry=>entry.id===id)!
       const cityCitations=city.citationIds.map(citationId=>citations.find(citation=>citation.id===citationId)!)
@@ -46,6 +46,15 @@ describe('city archive',()=>{
     expect(ibiza.labels).toEqual([])
     expect(ibiza.machines).toEqual([])
     expect(ibiza.transmissions).toEqual([])
+  })
+
+  it('limits London to documented claims',()=>{
+    const london=cities.find(city=>city.id==='london')!
+    const documented=[...london.scenes,...london.artists,...london.venues,...london.labels,...london.machines,...london.transmissions]
+    expect(london.requiresClaimCitations).toBe(true)
+    expect(documented.every(link=>cityLinkCitationIds(link).length>0)).toBe(true)
+    expect(documented.map(cityLinkName)).toEqual(['Acid house','Jungle','The KLF','Orbital','Shoom','Roland TB-303','Orbital — Chime'])
+    expect(london.labels).toEqual([])
   })
 
   it('limits Tokyo to documented claims',()=>{

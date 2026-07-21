@@ -135,6 +135,17 @@ test('Ibiza dossier only presents documented claims', async ({ page }) => {
   await expect(dossier).not.toContainText('Roland TR-909')
 })
 
+test('London dossier only presents documented claims', async ({ page }) => {
+  await page.goto('/cities/london')
+  const dossier = page.locator('#city-dossier')
+  await expect(dossier.locator('.city-primary .citation-marker')).toHaveCount(2)
+  const uncited = await dossier.locator('.city-connections p, aside p, aside small').evaluateAll((claims) => claims.filter((claim) => !claim.querySelector('.citation-marker')).map((claim) => claim.textContent))
+  expect(uncited).toEqual([])
+  await expect(dossier).not.toContainText('Fabric')
+  await expect(dossier).not.toContainText('Warp Records')
+  await expect(dossier).not.toContainText('Sasha')
+})
+
 test('Tokyo dossier only presents documented claims', async ({ page }) => {
   await page.goto('/cities/tokyo')
   const dossier = page.locator('#city-dossier')

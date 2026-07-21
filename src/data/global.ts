@@ -55,6 +55,8 @@ export const globalNodes: GlobalNode[] = [
   node('melbourne-city', 'Melbourne', 2010, 'Melbourne / Naarm', 'global-cities', 'city', 'Independent electronic-music infrastructure', 'A documented home for Melbourne/Naarm-based label infrastructure in this atlas.'),
   node('butter-sessions', 'Butter Sessions', 2010, 'Melbourne / Naarm', 'global-cities', 'label', 'Independent label', 'A Melbourne/Naarm-based label founded by Sleep D.'),
   node('sleep-d', 'Sleep D', 2010, 'Melbourne / Naarm', 'global-cities', 'collective', 'Artist and label founder', 'The label’s catalogue identifies Sleep D as its founder and includes its releases.'),
+  node('london-city', 'London', 1988, 'London', 'global-cities', 'city', 'Acid-house and rave record', 'A documented London city record focused on acid house, jungle, Shoom, the KLF, Orbital, and the TB-303.'),
+  node('shoom', 'Shoom', 1987, 'London', 'global-cities', 'venue', 'Acid-house venue', 'A documented London venue in the 1988 acid-house summer.'),
 ]
 
 const rel = (from: string, to: string, type: Relationship['type'] = 'influenced', confidence: Relationship['confidence'] = 'documented', sourceIds = ['energy-flash-global']): Relationship => ({ from, to, type, confidence, sourceIds })
@@ -64,6 +66,7 @@ export const globalRelationships: Relationship[] = [
   rel('phuture', 'hardfloor', 'influenced'), rel('tb303', 'hardfloor'), rel('hardfloor', 'emmanuel-top', 'shared-scene'), rel('hardfloor', 'art-of-trance', 'influenced', 'editorial'), rel('dance-2-trance', 'jam-spoon', 'shared-scene'), rel('age-of-love', 'jam-spoon', 'collaborated'), rel('cosmic-baby', 'energy-52', 'shared-scene'), rel('frankfurt', 'dance-2-trance', 'shared-scene'), rel('frankfurt', 'jam-spoon', 'shared-scene'), rel('frankfurt', 'energy-52', 'shared-scene'), rel('sasha', 'digweed', 'collaborated'), rel('art-of-trance', 'hallucinogen', 'shared-scene', 'editorial'),
   rel('atkins', 'tresor', 'released-on'), rel('mills', 'tresor', 'released-on'), rel('hood', 'tresor', 'released-on'), rel('tr808', 'cybotron', 'influenced', 'editorial'), rel('tr909', 'knuckles', 'influenced', 'editorial'), rel('tr909', 'ur', 'influenced', 'editorial'), rel('bleep', 'warp', 'released-on', 'documented', ['warp-history']), rel('warp', 'aphex', 'released-on', 'documented', ['warp-history']), rel('bleep', 'orbital', 'shared-scene', 'editorial'), rel('orbital', 'sasha', 'shared-scene', 'editorial'),
   rel('melbourne-city', 'butter-sessions', 'shared-scene', 'documented', ['butter-sessions-global']), rel('butter-sessions', 'sleep-d', 'released-on', 'documented', ['butter-sessions-global']),
+  rel('london-city', 'shoom', 'shared-scene', 'documented', ['altered-state']), rel('london-city', 'orbital', 'shared-scene', 'documented', ['energy-flash-global']), rel('london-city', 'tb303', 'shared-scene', 'documented', ['altered-state']),
 ]
 
 export const sceneMeta: Record<GlobalScene, { label: string; color: string }> = {

@@ -26,6 +26,7 @@ export const citationSources: CitationSource[] = [
 {id:'if-records-bandcamp',title:'IF? Records: Music',publisher:'IF? Records',author:'IF? Records',url:'https://ifrecords.bandcamp.com/',accessed:'2026-07-21',note:'Label account describing IF? Records’ Melbourne establishment, local electronic-label role, and 1990s events.'},
 {id:'amnesia-about',title:'About us',publisher:'Amnesia Ibiza',author:'Amnesia Ibiza',url:'https://www.amnesia.es/en/about-us',accessed:'2026-07-21',note:'Venue account identifying Amnesia as an Ibiza dancefloor with a fifty-year history.'},
 {id:'cafe-del-mar-ibiza',title:'Café del Mar Ibiza',publisher:'Café del Mar',author:'Café del Mar',url:'https://cafedelmar.com/ibiza',accessed:'2026-07-21',note:'Venue account identifying the original Ibiza sunset bar, its 1980 opening, and Balearic music programming.'},
+{id:'orbital-green-album',title:'Orbital (The Green Album Expanded)',publisher:'London Records',author:'Orbital',published:'2024',url:'https://orbitalofficial.bandcamp.com/album/orbital-the-green-album-expanded',accessed:'2026-07-22',note:'Official catalogue entry for Orbital’s expanded Green Album, including Chime.'},
 ]
 
 export const citations: Citation[] = [
@@ -65,6 +66,13 @@ export const citations: Citation[] = [
 {id:'melbourne-if-records',sourceId:'if-records-bandcamp',locator:'Label profile',note:'Supports IF? Records’ Melbourne establishment in 1995, local electronic-label role, and 1990s events.'},
 {id:'ibiza-amnesia',sourceId:'amnesia-about',locator:'“We are Ibiza” section and venue address',note:'Supports Amnesia as an Ibiza dance venue with a fifty-year history.'},
 {id:'ibiza-cafe-del-mar',sourceId:'cafe-del-mar-ibiza',locator:'Headline and introductory paragraphs',note:'Supports Café del Mar as an Ibiza venue since 1980 with Balearic music programming.'},
+{id:'london-acid-house',sourceId:'collin-altered-state',locator:'Chapters covering Shoom, the 1988 acid-house summer, and early London rave',note:'Supports acid house as a documented London scene in this dossier.'},
+{id:'london-jungle',sourceId:'reynolds-energy',locator:'Chapters on London rave, breakbeat hardcore, and jungle',note:'Supports jungle as a documented London scene in this dossier.'},
+{id:'london-klf',sourceId:'collin-altered-state',locator:'Chapters on the 1988 acid-house summer and the KLF’s rave interventions',note:'Supports the KLF’s place in the documented London acid-house and rave record.'},
+{id:'london-orbital',sourceId:'reynolds-energy',locator:'Chapters on London rave and the British electronic continuum',note:'Supports Orbital’s place in the documented London rave record.'},
+{id:'london-shoom',sourceId:'collin-altered-state',locator:'Shoom and 1988 acid-house summer chapters',note:'Supports Shoom as a London acid-house venue.'},
+{id:'london-tb303',sourceId:'collin-altered-state',locator:'Chapters on acid house and the TB-303’s UK circulation',note:'Supports the TB-303’s documented role in London acid-house context.'},
+{id:'london-orbital-chime',sourceId:'orbital-green-album',locator:'Track listing for “Chime (12")” and “Chime (Live)”',note:'Supports Chime as an Orbital release represented in this dossier.'},
 ]
 
 export function resolveCitations(ids: string[]) {
