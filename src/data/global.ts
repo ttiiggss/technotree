@@ -13,6 +13,7 @@ export const globalSources: Source[] = [
   { id: 'altered-state', title: 'Altered State', publisher: 'Matthew Collin', url: 'https://www.serpents-tail.com/altered-state.html' },
   { id: 'warp-history', title: 'Warp Records History', publisher: 'Warp Records', url: 'https://warp.net/' },
   { id: 'butter-sessions-global', title: 'Butter Sessions', publisher: 'Butter Sessions', url: 'https://buttersessions.bandcamp.com/' },
+  { id: 'tresor-berlin-global', title: 'About', publisher: 'Tresor Berlin', url: 'https://tresorberlin.com/info/about/' },
 ]
 
 const selectedDetroit = new Set(['mojo', 'cybotron', 'atkins', 'may', 'saunderson', 'ur', 'mills', 'hood', 'drexciya', 'carl-craig', 'stingray'])
@@ -57,6 +58,8 @@ export const globalNodes: GlobalNode[] = [
   node('sleep-d', 'Sleep D', 2010, 'Melbourne / Naarm', 'global-cities', 'collective', 'Artist and label founder', 'The label’s catalogue identifies Sleep D as its founder and includes its releases.'),
   node('london-city', 'London', 1988, 'London', 'global-cities', 'city', 'Acid-house and rave record', 'A documented London city record focused on acid house, jungle, Shoom, the KLF, Orbital, and the TB-303.'),
   node('shoom', 'Shoom', 1987, 'London', 'global-cities', 'venue', 'Acid-house venue', 'A documented London venue in the 1988 acid-house summer.'),
+  node('berlin-city', 'Berlin', 1991, 'Berlin', 'global-cities', 'city', 'Techno infrastructure record', 'A documented Berlin city record focused on Tresor, Tresor Records, Berghain, and Ostgut Ton.'),
+  node('tresor-records', 'Tresor Records', 1991, 'Berlin', 'global-cities', 'label', 'Berlin techno label', 'Tresor’s official history records the label’s 1991 founding alongside the Berlin venue.'),
 ]
 
 const rel = (from: string, to: string, type: Relationship['type'] = 'influenced', confidence: Relationship['confidence'] = 'documented', sourceIds = ['energy-flash-global']): Relationship => ({ from, to, type, confidence, sourceIds })
@@ -67,6 +70,7 @@ export const globalRelationships: Relationship[] = [
   rel('atkins', 'tresor', 'released-on'), rel('mills', 'tresor', 'released-on'), rel('hood', 'tresor', 'released-on'), rel('tr808', 'cybotron', 'influenced', 'editorial'), rel('tr909', 'knuckles', 'influenced', 'editorial'), rel('tr909', 'ur', 'influenced', 'editorial'), rel('bleep', 'warp', 'released-on', 'documented', ['warp-history']), rel('warp', 'aphex', 'released-on', 'documented', ['warp-history']), rel('bleep', 'orbital', 'shared-scene', 'editorial'), rel('orbital', 'sasha', 'shared-scene', 'editorial'),
   rel('melbourne-city', 'butter-sessions', 'shared-scene', 'documented', ['butter-sessions-global']), rel('butter-sessions', 'sleep-d', 'released-on', 'documented', ['butter-sessions-global']),
   rel('london-city', 'shoom', 'shared-scene', 'documented', ['altered-state']), rel('london-city', 'orbital', 'shared-scene', 'documented', ['energy-flash-global']), rel('london-city', 'tb303', 'shared-scene', 'documented', ['altered-state']),
+  rel('berlin-city', 'tresor', 'shared-scene', 'documented', ['tresor-berlin-global']), rel('berlin-city', 'tresor-records', 'shared-scene', 'documented', ['tresor-berlin-global']),
 ]
 
 export const sceneMeta: Record<GlobalScene, { label: string; color: string }> = {

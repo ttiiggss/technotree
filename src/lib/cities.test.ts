@@ -19,7 +19,7 @@ describe('city archive',()=>{
   })
 
   it('uses focused citations for the first city research batch',()=>{
-    const focusedCities=['ibiza','london','melbourne','tokyo']
+    const focusedCities=['ibiza','london','melbourne','berlin','tokyo']
     for(const id of focusedCities){
       const city=cities.find(entry=>entry.id===id)!
       const cityCitations=city.citationIds.map(citationId=>citations.find(citation=>citation.id===citationId)!)
@@ -55,6 +55,17 @@ describe('city archive',()=>{
     expect(documented.every(link=>cityLinkCitationIds(link).length>0)).toBe(true)
     expect(documented.map(cityLinkName)).toEqual(['Acid house','Jungle','The KLF','Orbital','Shoom','Roland TB-303','Orbital — Chime'])
     expect(london.labels).toEqual([])
+  })
+
+  it('limits Berlin to documented claims',()=>{
+    const berlin=cities.find(city=>city.id==='berlin')!
+    const documented=[...berlin.scenes,...berlin.artists,...berlin.venues,...berlin.labels,...berlin.machines,...berlin.transmissions]
+    expect(berlin.requiresClaimCitations).toBe(true)
+    expect(documented.every(link=>cityLinkCitationIds(link).length>0)).toBe(true)
+    expect(documented.map(cityLinkName)).toEqual(['Techno','Tresor','Berghain','Tresor Records','Ostgut Ton'])
+    expect(berlin.artists).toEqual([])
+    expect(berlin.machines).toEqual([])
+    expect(berlin.transmissions).toEqual([])
   })
 
   it('limits Tokyo to documented claims',()=>{

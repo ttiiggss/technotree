@@ -25,4 +25,10 @@ describe('global archive', () => {
     expect(londonRelationships).toHaveLength(3)
     expect(londonRelationships.every((relationship) => relationship.confidence === 'documented')).toBe(true)
   })
+
+  it('includes documented Berlin city relationships', () => {
+    const berlinRelationships = globalRelationships.filter((relationship) => relationship.from === 'berlin-city')
+    expect(berlinRelationships).toHaveLength(2)
+    expect(berlinRelationships.every((relationship) => relationship.confidence === 'documented' && relationship.sourceIds.includes('tresor-berlin-global'))).toBe(true)
+  })
 })

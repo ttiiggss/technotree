@@ -27,6 +27,8 @@ export const citationSources: CitationSource[] = [
 {id:'amnesia-about',title:'About us',publisher:'Amnesia Ibiza',author:'Amnesia Ibiza',url:'https://www.amnesia.es/en/about-us',accessed:'2026-07-21',note:'Venue account identifying Amnesia as an Ibiza dancefloor with a fifty-year history.'},
 {id:'cafe-del-mar-ibiza',title:'Café del Mar Ibiza',publisher:'Café del Mar',author:'Café del Mar',url:'https://cafedelmar.com/ibiza',accessed:'2026-07-21',note:'Venue account identifying the original Ibiza sunset bar, its 1980 opening, and Balearic music programming.'},
 {id:'orbital-green-album',title:'Orbital (The Green Album Expanded)',publisher:'London Records',author:'Orbital',published:'2024',url:'https://orbitalofficial.bandcamp.com/album/orbital-the-green-album-expanded',accessed:'2026-07-22',note:'Official catalogue entry for Orbital’s expanded Green Album, including Chime.'},
+{id:'tresor-about',title:'About',publisher:'Tresor Berlin',author:'Tresor Berlin',url:'https://tresorberlin.com/info/about/',accessed:'2026-07-22',note:'Venue history covering Tresor’s 1991 Berlin opening, label founding, and Detroit exchange.'},
+{id:'berghain-contact',title:'Contact',publisher:'Berghain',author:'Berghain',url:'https://www.berghain.berlin/en/contact/',accessed:'2026-07-22',note:'Official venue page identifying Berghain’s Berlin location and Ostgut Ton label.'},
 ]
 
 export const citations: Citation[] = [
@@ -73,6 +75,11 @@ export const citations: Citation[] = [
 {id:'london-shoom',sourceId:'collin-altered-state',locator:'Shoom and 1988 acid-house summer chapters',note:'Supports Shoom as a London acid-house venue.'},
 {id:'london-tb303',sourceId:'collin-altered-state',locator:'Chapters on acid house and the TB-303’s UK circulation',note:'Supports the TB-303’s documented role in London acid-house context.'},
 {id:'london-orbital-chime',sourceId:'orbital-green-album',locator:'Track listing for “Chime (12")” and “Chime (Live)”',note:'Supports Chime as an Orbital release represented in this dossier.'},
+{id:'berlin-techno',sourceId:'sicko-2009',locator:'Chapters on Detroit-Berlin exchange and Tresor',note:'Supports techno as a documented Berlin scene in this dossier.'},
+{id:'berlin-tresor',sourceId:'tresor-about',locator:'History paragraph opening with 13 March 1991',note:'Supports Tresor as a Berlin venue opened in 1991.'},
+{id:'berlin-tresor-records',sourceId:'tresor-about',locator:'History paragraph on Tresor Records founding in 1991',note:'Supports Tresor Records as a documented Berlin label.'},
+{id:'berlin-berghain',sourceId:'berghain-contact',locator:'Venue contact address',note:'Supports Berghain as a Berlin venue.'},
+{id:'berlin-ostgut-ton',sourceId:'berghain-contact',locator:'Venue navigation identifying Ostgut Ton as Berghain’s label',note:'Supports Ostgut Ton as Berghain’s documented label.'},
 ]
 
 export function resolveCitations(ids: string[]) {

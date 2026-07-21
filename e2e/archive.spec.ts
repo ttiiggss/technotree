@@ -146,6 +146,17 @@ test('London dossier only presents documented claims', async ({ page }) => {
   await expect(dossier).not.toContainText('Sasha')
 })
 
+test('Berlin dossier only presents documented claims', async ({ page }) => {
+  await page.goto('/cities/berlin')
+  const dossier = page.locator('#city-dossier')
+  await expect(dossier.locator('.city-primary .citation-marker')).toHaveCount(3)
+  const uncited = await dossier.locator('.city-connections p, aside p, aside small').evaluateAll((claims) => claims.filter((claim) => !claim.querySelector('.citation-marker')).map((claim) => claim.textContent))
+  expect(uncited).toEqual([])
+  await expect(dossier).not.toContainText('Basic Channel')
+  await expect(dossier).not.toContainText('Ellen Allien')
+  await expect(dossier).not.toContainText('Roland TR-909')
+})
+
 test('Tokyo dossier only presents documented claims', async ({ page }) => {
   await page.goto('/cities/tokyo')
   const dossier = page.locator('#city-dossier')
